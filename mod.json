@@ -1,0 +1,16 @@
+{
+  "id": "hoenn-chrome",
+  "game_id": "emerald-expansion",
+  "display_name": "Pokémon Emerald menu theme",
+  "version": "0.1.0",
+  "authors": ["WeAreAllYokoi"],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "The game's own menus for ADMG-101.",
+  "description": "ADMG-101's menus, chat and notifications in Pokémon Emerald's windows. The art comes from your own game.",
+  "dependencies": ["emerald-expansion-sdk:^0.2.2"],
+  "requires": {
+    "capabilities": ["sdk.world"],
+    "symbols": ["sWindowFrames", "gMessageBox_Gfx", "gMessageBox_Pal", "gStandardMenuPalette", "sOptionMenuText_Pal", "sOptionMenuBg_Pal", "gFontNormalLatinGlyphs", "gFontNormalLatinGlyphWidths", "gFontSmallLatinGlyphs", "gFontSmallLatinGlyphWidths"]
+  },
+  "enabled_by_default": true
+}

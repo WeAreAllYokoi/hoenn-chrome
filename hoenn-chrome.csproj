@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Build:   dotnet build -c Release
+    Package: bin/Release/net10.0/package/hoenn-chrome-<version>.zip
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>HoennChrome</RootNamespace>
+    <AssemblyName>hoenn-chrome</AssemblyName>
+    <Version>0.1.0</Version>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <!-- A release build would otherwise name the folder it was built in -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+  <!-- For compiling only: the game provides all of these -->
+  <ItemGroup>
+    <PackageReference Include="EmeraldExpansion.Sdk" Version="0.2.2" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="ADMG101.MenuThemes" Version="0.1.0" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="GodotSharp" Version="4.7.2" PrivateAssets="all" ExcludeAssets="runtime" />
+    <None Include="mod.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="PackageMod" AfterTargets="Build">
+    <PropertyGroup>
+      <ModStaging>$(OutDir)package/$(AssemblyName)/</ModStaging>
+      <ModZip>$(OutDir)package/$(AssemblyName)-$(Version).zip</ModZip>
+    </PropertyGroup>
+    <RemoveDir Directories="$(ModStaging)" />
+    <Copy SourceFiles="$(OutDir)$(AssemblyName).dll;mod.json" DestinationFolder="$(ModStaging)" />
+    <Delete Files="$(ModZip)" />
+    <ZipDirectory SourceDirectory="$(ModStaging)" DestinationFile="$(ModZip)" Overwrite="true" />
+  </Target>
+</Project>
