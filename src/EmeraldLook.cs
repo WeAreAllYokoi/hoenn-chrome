@@ -148,7 +148,7 @@ public sealed class EmeraldLook(MenuArt art) : MenuLook
     {
         var view = View();
         var stage = Stage(view, window, new Vector2(0.5f, 1));
-        var message = AddMessage(page, stage, () => [page.Title, .. page.Status.Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(Short)]);
+        var message = AddMessage(page, stage, () => [Sentence(page.Title), .. page.Status.Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(Short)]);
         var answers = Window(40);
         answers.AnchorLeft = answers.AnchorRight = 1;
         answers.OffsetTop = answers.OffsetBottom = message.Position.Y;
@@ -159,6 +159,9 @@ public sealed class EmeraldLook(MenuArt art) : MenuLook
         stage.AddChild(answers);
         return view;
     }
+
+    // The message box speaks in sentences, but some titles have no full stop
+    private static string Sentence(string title) => title.Length == 0 || ".!?…".Contains(title[^1]) ? title : title + ".";
 
     // A web address takes at most two lines, so the rest of the message stays in view. The end of the site's name says whose it is,
     // so that is never cut.
