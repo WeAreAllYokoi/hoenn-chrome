@@ -9,7 +9,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>HoennChrome</RootNamespace>
     <AssemblyName>hoenn-chrome</AssemblyName>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <!-- A release build would otherwise name the folder it was built in -->
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>

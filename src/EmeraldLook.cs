@@ -14,6 +14,9 @@ public sealed class EmeraldLook(MenuArt art) : MenuLook
     private const int Line = 16;
     private const int RowWidth = 208;
 
+    // Where a setting's value starts, as in the OPTION menu
+    private const int ValueColumn = 104;
+
     public override MenuColors Colors { get; } = new()
     {
         Panel = Godot.Colors.White,
@@ -120,7 +123,9 @@ public sealed class EmeraldLook(MenuArt art) : MenuLook
         bool over = row.Page is MenuPageKind.Pause or MenuPageKind.Question;
         // Only explanations, and names too long to have their value beside them, take more than a line
         var lines = row.Kind == MenuRowKind.Note ? art.Wrap(row.Text, RowWidth - 16) : [row.Text];
-        int height = row.Page == MenuPageKind.List && !FitsBeside(row) ? 2 : lines.Count;
+        // A setting's height is the page's for good, so its lines are settled here, even if its value comes later
+        bool below = row.Page == MenuPageKind.List && !FitsBeside(row) || row.Page == MenuPageKind.Settings && IsValueBelow(row);
+        int height = below ? 2 : lines.Count;
         var face = new Control { CustomMinimumSize = new Vector2(over ? 8 + art.Width(MenuArt.Capitals(row.Text)) : 0, height * Line), ClipContents = true };
         face.Draw += () =>
         {
@@ -129,7 +134,7 @@ public sealed class EmeraldLook(MenuArt art) : MenuLook
             else if (row.Text.Length == 0)
                 DrawSwitch(face, row);
             else if (row.Page == MenuPageKind.Settings)
-                DrawSetting(face, row);
+                DrawSetting(face, row, below);
             else
                 DrawChoice(face, row, over ? 0 : 2);
         };
@@ -428,14 +433,20 @@ public sealed class EmeraldLook(MenuArt art) : MenuLook
         }
     }
 
-    private void DrawSetting(Control face, IMenuRow row)
+    // Whether a setting's name leaves no gap before the column its value starts in, so the value goes on the line under it
+    private bool IsValueBelow(IMenuRow row) =>
+        (row.Kind is MenuRowKind.Toggle or MenuRowKind.Choice || row.Kind == MenuRowKind.Action && row.Value.Length > 0)
+        && 8 + art.Width(MenuArt.Capitals(row.Text)) + 8 > ValueColumn;
+
+    private void DrawSetting(Control face, IMenuRow row, bool below)
     {
-        const int value = 104, off = 152;
+        const int off = 152;
+        int top = below ? 1 + Line : 1;
         art.Write(face, 8, 1, MenuArt.Capitals(row.Text), row.Kind == MenuRowKind.Heading ? art.OptionValue : art.OptionName);
         if (row.Kind == MenuRowKind.Toggle)
         {
-            art.Write(face, value, 1, "ON", row.IsOn ? art.OptionChosen : art.OptionValue);
-            art.Write(face, off, 1, "OFF", row.IsOn ? art.OptionValue : art.OptionChosen);
+            art.Write(face, ValueColumn, top, "ON", row.IsOn ? art.OptionChosen : art.OptionValue);
+            art.Write(face, off, top, "OFF", row.IsOn ? art.OptionValue : art.OptionChosen);
         }
         else if (row.Kind == MenuRowKind.Binding)
         {
@@ -444,7 +455,7 @@ public sealed class EmeraldLook(MenuArt art) : MenuLook
         else if (row.Value.Length > 0)
         {
             // "4x" keeps its small letter
-            art.Write(face, value, 1, char.IsDigit(row.Value[0]) ? row.Value : MenuArt.Capitals(row.Value), art.OptionValue);
+            art.Write(face, ValueColumn, top, char.IsDigit(row.Value[0]) ? row.Value : MenuArt.Capitals(row.Value), art.OptionValue);
         }
 
         // The row the player is on is lit, as in the OPTION menu
