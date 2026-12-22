@@ -9,7 +9,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>HoennChrome</RootNamespace>
     <AssemblyName>hoenn-chrome</AssemblyName>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <!-- A release build would otherwise name the folder it was built in -->
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
@@ -17,7 +17,7 @@
   <!-- For compiling only: the game provides all of these -->
   <ItemGroup>
     <PackageReference Include="EmeraldExpansion.Sdk" Version="0.2.2" PrivateAssets="all" ExcludeAssets="runtime" />
-    <PackageReference Include="ADMG101.MenuThemes" Version="0.1.0" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="ADMG101.MenuThemes" Version="0.1.1" PrivateAssets="all" ExcludeAssets="runtime" />
     <PackageReference Include="GodotSharp" Version="4.7.2" PrivateAssets="all" ExcludeAssets="runtime" />
     <None Include="mod.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

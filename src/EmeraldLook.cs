@@ -24,6 +24,8 @@ public sealed class EmeraldLook(MenuArt art) : MenuLook
         Muted = art.Dark.Letter,
         Accent = art.Red.Letter,
         Name = art.Blue.Letter,
+        // Emerald's own text colours, shadowed by the font; red is the accent, kept for the player's own lines
+        NameColors = [art.Blue.Letter, art.Green.Letter],
         Heading = art.Red.Letter,
         OnAccent = Godot.Colors.White,
         IsLight = true,
@@ -82,6 +84,12 @@ public sealed class EmeraldLook(MenuArt art) : MenuLook
                 var key = new StyleBoxFlat { DrawCenter = false, BorderColor = art.Red.Letter };
                 key.SetBorderWidthAll(scale);
                 return key;
+            case MenuSurface.ChatTab:
+            case MenuSurface.SelectedChatTab:
+                // Words in the chat's window, as the game's own menus write their choices; the shown tab is in red
+                var tab = new StyleBoxEmpty();
+                tab.ContentMarginLeft = tab.ContentMarginRight = 4 * scale;
+                return tab;
             default:
                 var window = art.Frame(scale);
                 // The text starts a little inside the window, as the game's does

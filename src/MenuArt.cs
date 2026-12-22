@@ -26,6 +26,7 @@ public sealed class MenuArt
         uint[] menu = art.Palette("gStandardMenuPalette"), option = art.Palette("sOptionMenuText_Pal");
         Dark = Pair(menu, 2);
         Red = Pair(menu, 4);
+        Green = Pair(menu, 6);
         Blue = Pair(menu, 8);
         OptionName = Pair(option, 2);
         OptionChosen = Pair(option, 4);
@@ -36,6 +37,8 @@ public sealed class MenuArt
     public Ink Dark { get; }
 
     public Ink Red { get; }
+
+    public Ink Green { get; }
 
     public Ink Blue { get; }
 
@@ -182,6 +185,9 @@ public sealed class MenuArt
             sheet.BlitRect(arrow, used, at * GameFont.Cell + new Vector2I(0, (GameFont.Cell - used.Size.Y) / 2 - 1));
             glyphs[letter] = (at, used.Size.X);
         }
+
+        // The chat's channel button ends in a small down arrow; another font's would sit the button's words lower
+        glyphs['▾'] = glyphs['▼'];
     }
 
     /// <summary>Changes every window, those on screen included, to the game's frame <paramref name="index"/>, from 0.</summary>
