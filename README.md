@@ -19,8 +19,6 @@ which is short. From there:
 
 It runs on our numbered builds of Emerald Expansion, build 47 now, and not on a hack you build yourself, which
 [needs its own SDK](https://github.com/WeAreAllYokoi/pokeemerald-expansion#an-sdk-for-your-own-hack).
-ADMG-101 and the packages this mod builds against aren't public yet, so for now you can read the code but not build or
-run it.
 
 Themes can't play sounds yet, so the menus are silent.
 
